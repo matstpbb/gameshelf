@@ -4,6 +4,10 @@
 
 {% block body %}
     <h1>GameShelf</h1>
-    <p>Bienvenue dans notre boutique de jeux vidéo d’occasion.</p>
-    <p><a href="{{ path('app_jeu_index') }}">Voir le catalogue</a></p>
+    <p class="lead">Votre boutique de jeux vidéo d’occasion.</p>
+    <p>
+        Parcourez notre catalogue : pour chaque jeu, vous verrez les exemplaires en vente,
+        avec leur état et leur prix.
+    </p>
+    <a class="btn btn-primary" href="{{ path('app_jeu_index') }}">Voir le catalogue</a>
 {% endblock %}
