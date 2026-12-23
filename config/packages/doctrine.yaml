@@ -8,6 +8,11 @@ doctrine:
 
         profiling_collect_backtrace: '%kernel.debug%'
         use_savepoints: true
+
+        # InnoDB gère les clés étrangères ; WAMP crée sinon les tables en MyISAM, qui les ignore.
+        default_table_options:
+            charset: utf8mb4
+            engine: InnoDB
     orm:
         auto_generate_proxy_classes: true
         enable_lazy_ghost_objects: true
