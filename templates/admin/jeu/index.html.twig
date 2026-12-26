@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Jeux – Administration{% endblock %}
+
+{% block body %}
+    <h1>Jeux</h1>
+    <p>
+        <a class="btn btn-primary" href="{{ path('app_admin_jeu_new') }}">Ajouter un jeu</a>
+        <a class="btn btn-secondary" href="{{ path('app_admin_main') }}">Retour à l’administration</a>
+    </p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Plateforme</th>
+                <th>Éditeur</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for jeu in jeux %}
+                <tr>
+                    <td>{{ jeu.titre }}</td>
+                    <td>{{ jeu.plateforme }}</td>
+                    <td>{{ jeu.editeur.nom }}</td>
+                    <td><a href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a></td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">Aucun jeu</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

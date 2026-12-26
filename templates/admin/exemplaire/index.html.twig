@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Exemplaires – Administration{% endblock %}
+
+{% block body %}
+    <h1>Exemplaires</h1>
+    <p>
+        <a class="btn btn-primary" href="{{ path('app_admin_exemplaire_new') }}">Ajouter un exemplaire</a>
+        <a class="btn btn-secondary" href="{{ path('app_admin_main') }}">Retour à l’administration</a>
+    </p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Jeu</th>
+                <th>État</th>
+                <th>Statut</th>
+                <th>Prix</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for exemplaire in exemplaires %}
+                <tr>
+                    <td>{{ exemplaire.jeu.titre }} – {{ exemplaire.jeu.plateforme }}</td>
+                    <td>{{ exemplaire.etat.label }}</td>
+                    <td>{{ exemplaire.statut.label }}</td>
+                    <td>{{ exemplaire.prix|number_format(2, ',', ' ') }} €</td>
+                    <td><a href="{{ path('app_admin_exemplaire_edit', {id: exemplaire.id}) }}">Modifier</a></td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Aucun exemplaire</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
