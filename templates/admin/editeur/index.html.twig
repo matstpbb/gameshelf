@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Éditeurs – Administration{% endblock %}
+
+{% block body %}
+    <h1>Éditeurs</h1>
+    <p>
+        <a class="btn btn-primary" href="{{ path('app_admin_editeur_new') }}">Ajouter un éditeur</a>
+        <a class="btn btn-secondary" href="{{ path('app_admin_main') }}">Retour à l’administration</a>
+    </p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for editeur in editeurs %}
+                <tr>
+                    <td>{{ editeur.nom }}</td>
+                    <td><a href="{{ path('app_admin_editeur_edit', {id: editeur.id}) }}">Modifier</a></td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="2">Aucun éditeur</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

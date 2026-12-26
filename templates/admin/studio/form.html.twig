@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% set action = app.current_route == 'app_admin_studio_new' ? 'Ajout' : 'Modification' %}
+
+{% block title %}{{ action }} d’un studio – Administration{% endblock %}
+
+{% block body %}
+    <h1>{{ action }} d’un studio</h1>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary">Enregistrer</button>
+        <a class="btn btn-secondary" href="{{ path('app_admin_studio_index') }}">Annuler</a>
+    {{ form_end(form) }}
+{% endblock %}

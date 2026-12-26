@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration – GameShelf{% endblock %}
+
+{% block body %}
+    <h1>Administration</h1>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h4">Jeux</h2>
+                    <a class="btn btn-primary" href="{{ path('app_admin_jeu_index') }}">Voir la liste</a>
+                    <a class="btn btn-secondary" href="{{ path('app_admin_jeu_new') }}">Ajouter un jeu</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h4">Exemplaires</h2>
+                    <a class="btn btn-primary" href="{{ path('app_admin_exemplaire_index') }}">Voir la liste</a>
+                    <a class="btn btn-secondary" href="{{ path('app_admin_exemplaire_new') }}">Ajouter un exemplaire</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h4">Studios</h2>
+                    <a class="btn btn-primary" href="{{ path('app_admin_studio_index') }}">Voir la liste</a>
+                    <a class="btn btn-secondary" href="{{ path('app_admin_studio_new') }}">Ajouter un studio</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h4">Éditeurs</h2>
+                    <a class="btn btn-primary" href="{{ path('app_admin_editeur_index') }}">Voir la liste</a>
+                    <a class="btn btn-secondary" href="{{ path('app_admin_editeur_new') }}">Ajouter un éditeur</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Studios – Administration{% endblock %}
+
+{% block body %}
+    <h1>Studios</h1>
+    <p>
+        <a class="btn btn-primary" href="{{ path('app_admin_studio_new') }}">Ajouter un studio</a>
+        <a class="btn btn-secondary" href="{{ path('app_admin_main') }}">Retour à l’administration</a>
+    </p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Pays</th>
+                <th>Fondation</th>
+                <th>Fermeture</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for studio in studios %}
+                <tr>
+                    <td>{{ studio.nom }}</td>
+                    <td>{{ studio.pays }}</td>
+                    <td>{{ studio.dateFondation|date('d/m/Y') }}</td>
+                    <td>{{ studio.dateFermeture ? studio.dateFermeture|date('d/m/Y') : '–' }}</td>
+                    <td><a href="{{ path('app_admin_studio_edit', {id: studio.id}) }}">Modifier</a></td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Aucun studio</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
