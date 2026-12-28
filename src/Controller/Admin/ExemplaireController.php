@@ -49,4 +49,14 @@ final class ExemplaireController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    // Doctrine cherche l'élément grâce à l'id de l'adresse. S'il n'existe pas, $exemplaire vaut null
+    // et le template affiche « introuvable ».
+    #[Route('/{id}', name: 'app_admin_exemplaire_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(?Exemplaire $exemplaire): Response
+    {
+        return $this->render('admin/exemplaire/show.html.twig', [
+            'exemplaire' => $exemplaire,
+        ]);
+    }
 }

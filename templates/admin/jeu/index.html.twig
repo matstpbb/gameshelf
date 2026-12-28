@@ -24,7 +24,10 @@
                     <td>{{ jeu.titre }}</td>
                     <td>{{ jeu.plateforme }}</td>
                     <td>{{ jeu.editeur.nom }}</td>
-                    <td><a href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a></td>
+                    <td>
+                        <a href="{{ path('app_admin_jeu_show', {id: jeu.id}) }}">Voir</a>
+                        <a href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a>
+                    </td>
                 </tr>
             {% else %}
                 <tr>

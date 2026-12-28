@@ -26,7 +26,10 @@
                     <td>{{ exemplaire.etat.label }}</td>
                     <td>{{ exemplaire.statut.label }}</td>
                     <td>{{ exemplaire.prix|number_format(2, ',', ' ') }} €</td>
-                    <td><a href="{{ path('app_admin_exemplaire_edit', {id: exemplaire.id}) }}">Modifier</a></td>
+                    <td>
+                        <a href="{{ path('app_admin_exemplaire_show', {id: exemplaire.id}) }}">Voir</a>
+                        <a href="{{ path('app_admin_exemplaire_edit', {id: exemplaire.id}) }}">Modifier</a>
+                    </td>
                 </tr>
             {% else %}
                 <tr>

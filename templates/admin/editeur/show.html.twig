@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ editeur ? editeur.nom : 'Éditeur introuvable' }} – Administration{% endblock %}
+
+{% block body %}
+    {% if editeur is null %}
+        <h1>Éditeur introuvable</h1>
+    {% else %}
+        <h1>{{ editeur.nom }}</h1>
+
+        <h2>Jeux</h2>
+        <ul>
+            {% for jeu in editeur.jeux %}
+                <li><a href="{{ path('app_admin_jeu_show', {id: jeu.id}) }}">{{ jeu.titre }} – {{ jeu.plateforme }}</a></li>
+            {% else %}
+                <li>Aucun jeu</li>
+            {% endfor %}
+        </ul>
+
+        <a class="btn btn-primary" href="{{ path('app_admin_editeur_edit', {id: editeur.id}) }}">Modifier</a>
+    {% endif %}
+    <a class="btn btn-secondary" href="{{ path('app_admin_editeur_index') }}">Retour à la liste</a>
+{% endblock %}

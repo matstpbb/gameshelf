@@ -7,8 +7,11 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: StudioRepository::class)]
+#[UniqueEntity(fields: ['nom'], message: 'Un studio porte déjà ce nom.')]
 class Studio
 {
     #[ORM\Id]
@@ -17,15 +20,20 @@ class Studio
     private ?int $id = null;
 
     #[ORM\Column(length: 255, unique: true)]
+    #[Assert\NotBlank(message: 'Le nom est obligatoire.')]
+    #[Assert\Length(max: 255, maxMessage: 'Ce champ ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $nom = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[Assert\NotBlank(message: 'La date de fondation est obligatoire.')]
     private ?\DateTimeImmutable $dateFondation = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    #[Assert\GreaterThan(propertyPath: 'dateFondation', message: 'La date de fermeture doit être postérieure à la date de fondation.')]
     private ?\DateTimeImmutable $dateFermeture = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255, maxMessage: 'Ce champ ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $pays = null;
 
     /**
@@ -49,7 +57,7 @@ class Studio
         return $this->nom;
     }
 
-    public function setNom(string $nom): static
+    public function setNom(?string $nom): static
     {
         $this->nom = $nom;
 
@@ -61,7 +69,7 @@ class Studio
         return $this->dateFondation;
     }
 
-    public function setDateFondation(\DateTimeImmutable $dateFondation): static
+    public function setDateFondation(?\DateTimeImmutable $dateFondation): static
     {
         $this->dateFondation = $dateFondation;
 

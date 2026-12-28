@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ exemplaire ? 'Exemplaire n° ' ~ exemplaire.id : 'Exemplaire introuvable' }} – Administration{% endblock %}
+
+{% block body %}
+    {% if exemplaire is null %}
+        <h1>Exemplaire introuvable</h1>
+    {% else %}
+        <h1>Exemplaire n° {{ exemplaire.id }}</h1>
+        <p>
+            Jeu :
+            <a href="{{ path('app_admin_jeu_show', {id: exemplaire.jeu.id}) }}">{{ exemplaire.jeu.titre }} – {{ exemplaire.jeu.plateforme }}</a>
+        </p>
+        <p>État : {{ exemplaire.etat.label }}</p>
+        <p>Statut : {{ exemplaire.statut.label }}</p>
+        <p>Prix : {{ exemplaire.prix|number_format(2, ',', ' ') }} €</p>
+        <p>Date d’arrivée en boutique : {{ exemplaire.dateEntree|date('d/m/Y') }}</p>
+        <p>Remarque : {{ exemplaire.remarque ?? 'Aucune' }}</p>
+
+        <a class="btn btn-primary" href="{{ path('app_admin_exemplaire_edit', {id: exemplaire.id}) }}">Modifier</a>
+    {% endif %}
+    <a class="btn btn-secondary" href="{{ path('app_admin_exemplaire_index') }}">Retour à la liste</a>
+{% endblock %}

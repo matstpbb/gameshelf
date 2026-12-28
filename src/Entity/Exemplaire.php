@@ -7,6 +7,7 @@ use App\Enum\StatutExemplaire;
 use App\Repository\ExemplaireRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ExemplaireRepository::class)]
 class Exemplaire
@@ -18,18 +19,24 @@ class Exemplaire
 
     #[ORM\ManyToOne(inversedBy: 'exemplaires')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotBlank(message: 'Le jeu est obligatoire.')]
     private ?Jeu $jeu = null;
 
     #[ORM\Column(enumType: EtatExemplaire::class)]
+    #[Assert\NotBlank(message: 'L’état est obligatoire.')]
     private ?EtatExemplaire $etat = null;
 
     #[ORM\Column(enumType: StatutExemplaire::class)]
+    #[Assert\NotBlank(message: 'Le statut est obligatoire.')]
     private ?StatutExemplaire $statut = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: 'Le prix est obligatoire.')]
+    #[Assert\GreaterThan(value: 0, message: 'Le prix doit être supérieur à 0.')]
     private ?float $prix = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[Assert\NotBlank(message: 'La date d’arrivée est obligatoire.')]
     private ?\DateTimeImmutable $dateEntree = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -57,7 +64,7 @@ class Exemplaire
         return $this->etat;
     }
 
-    public function setEtat(EtatExemplaire $etat): static
+    public function setEtat(?EtatExemplaire $etat): static
     {
         $this->etat = $etat;
 
@@ -69,7 +76,7 @@ class Exemplaire
         return $this->statut;
     }
 
-    public function setStatut(StatutExemplaire $statut): static
+    public function setStatut(?StatutExemplaire $statut): static
     {
         $this->statut = $statut;
 
@@ -81,7 +88,7 @@ class Exemplaire
         return $this->prix;
     }
 
-    public function setPrix(float $prix): static
+    public function setPrix(?float $prix): static
     {
         $this->prix = $prix;
 
@@ -93,7 +100,7 @@ class Exemplaire
         return $this->dateEntree;
     }
 
-    public function setDateEntree(\DateTimeImmutable $dateEntree): static
+    public function setDateEntree(?\DateTimeImmutable $dateEntree): static
     {
         $this->dateEntree = $dateEntree;
 

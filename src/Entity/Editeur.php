@@ -6,8 +6,11 @@ use App\Repository\EditeurRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: EditeurRepository::class)]
+#[UniqueEntity(fields: ['nom'], message: 'Un éditeur porte déjà ce nom.')]
 class Editeur
 {
     #[ORM\Id]
@@ -16,6 +19,8 @@ class Editeur
     private ?int $id = null;
 
     #[ORM\Column(length: 255, unique: true)]
+    #[Assert\NotBlank(message: 'Le nom est obligatoire.')]
+    #[Assert\Length(max: 255, maxMessage: 'Ce champ ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $nom = null;
 
     /**
@@ -39,7 +44,7 @@ class Editeur
         return $this->nom;
     }
 
-    public function setNom(string $nom): static
+    public function setNom(?string $nom): static
     {
         $this->nom = $nom;
 

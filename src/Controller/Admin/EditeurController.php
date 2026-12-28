@@ -49,4 +49,14 @@ final class EditeurController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    // Doctrine cherche l'élément grâce à l'id de l'adresse. S'il n'existe pas, $editeur vaut null
+    // et le template affiche « introuvable ».
+    #[Route('/{id}', name: 'app_admin_editeur_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(?Editeur $editeur): Response
+    {
+        return $this->render('admin/editeur/show.html.twig', [
+            'editeur' => $editeur,
+        ]);
+    }
 }

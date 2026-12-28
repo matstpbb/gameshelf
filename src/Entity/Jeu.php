@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: JeuRepository::class)]
 class Jeu
@@ -17,28 +18,42 @@ class Jeu
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le titre est obligatoire.')]
+    #[Assert\Length(max: 255, maxMessage: 'Ce champ ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $titre = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'La plateforme est obligatoire.')]
+    #[Assert\Length(max: 255, maxMessage: 'Ce champ ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $plateforme = null;
 
     #[ORM\Column(length: 13)]
+    #[Assert\NotBlank(message: 'Le code EAN est obligatoire.')]
+    #[Assert\Regex(pattern: '/^\d{13}$/', message: 'Le code EAN doit contenir exactement 13 chiffres.')]
     private ?string $ean = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'L’adresse de la jaquette est obligatoire.')]
+    #[Assert\Url(message: 'Cette adresse web n’est pas valide.', requireTld: true)]
+    #[Assert\Length(max: 255, maxMessage: 'Ce champ ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $jaquette = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[Assert\NotBlank(message: 'La date de sortie est obligatoire.')]
     private ?\DateTimeImmutable $dateSortie = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: 'Le résumé est obligatoire.')]
+    #[Assert\Length(min: 20, minMessage: 'Le résumé doit contenir au moins {{ limit }} caractères.')]
     private ?string $resume = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\GreaterThan(value: 0, message: 'La durée de vie doit être supérieure à 0.')]
     private ?int $dureeVie = null;
 
     #[ORM\ManyToOne(inversedBy: 'jeux')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotBlank(message: 'L’éditeur est obligatoire.')]
     private ?Editeur $editeur = null;
 
     /**
@@ -69,7 +84,7 @@ class Jeu
         return $this->titre;
     }
 
-    public function setTitre(string $titre): static
+    public function setTitre(?string $titre): static
     {
         $this->titre = $titre;
 
@@ -81,7 +96,7 @@ class Jeu
         return $this->plateforme;
     }
 
-    public function setPlateforme(string $plateforme): static
+    public function setPlateforme(?string $plateforme): static
     {
         $this->plateforme = $plateforme;
 
@@ -93,7 +108,7 @@ class Jeu
         return $this->ean;
     }
 
-    public function setEan(string $ean): static
+    public function setEan(?string $ean): static
     {
         $this->ean = $ean;
 
@@ -105,7 +120,7 @@ class Jeu
         return $this->jaquette;
     }
 
-    public function setJaquette(string $jaquette): static
+    public function setJaquette(?string $jaquette): static
     {
         $this->jaquette = $jaquette;
 
@@ -117,7 +132,7 @@ class Jeu
         return $this->dateSortie;
     }
 
-    public function setDateSortie(\DateTimeImmutable $dateSortie): static
+    public function setDateSortie(?\DateTimeImmutable $dateSortie): static
     {
         $this->dateSortie = $dateSortie;
 
@@ -129,7 +144,7 @@ class Jeu
         return $this->resume;
     }
 
-    public function setResume(string $resume): static
+    public function setResume(?string $resume): static
     {
         $this->resume = $resume;
 

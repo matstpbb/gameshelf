@@ -49,4 +49,14 @@ final class StudioController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    // Doctrine cherche l'élément grâce à l'id de l'adresse. S'il n'existe pas, $studio vaut null
+    // et le template affiche « introuvable ».
+    #[Route('/{id}', name: 'app_admin_studio_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(?Studio $studio): Response
+    {
+        return $this->render('admin/studio/show.html.twig', [
+            'studio' => $studio,
+        ]);
+    }
 }

@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ studio ? studio.nom : 'Studio introuvable' }} – Administration{% endblock %}
+
+{% block body %}
+    {% if studio is null %}
+        <h1>Studio introuvable</h1>
+    {% else %}
+        <h1>{{ studio.nom }}</h1>
+        <p>Date de fondation : {{ studio.dateFondation|date('d/m/Y') }}</p>
+        {# Sans ce test, le filtre date afficherait la date du jour pour une valeur null. #}
+        <p>Date de fermeture : {{ studio.dateFermeture ? studio.dateFermeture|date('d/m/Y') : 'Toujours ouvert' }}</p>
+        <p>Pays : {{ studio.pays ?? 'Non renseigné' }}</p>
+
+        <h2>Jeux</h2>
+        <ul>
+            {% for jeu in studio.jeux %}
+                <li><a href="{{ path('app_admin_jeu_show', {id: jeu.id}) }}">{{ jeu.titre }} – {{ jeu.plateforme }}</a></li>
+            {% else %}
+                <li>Aucun jeu</li>
+            {% endfor %}
+        </ul>
+
+        <a class="btn btn-primary" href="{{ path('app_admin_studio_edit', {id: studio.id}) }}">Modifier</a>
+    {% endif %}
+    <a class="btn btn-secondary" href="{{ path('app_admin_studio_index') }}">Retour à la liste</a>
+{% endblock %}

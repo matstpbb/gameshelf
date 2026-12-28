@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ jeu ? jeu.titre : 'Jeu introuvable' }} – Administration{% endblock %}
+
+{% block body %}
+    {% if jeu is null %}
+        <h1>Jeu introuvable</h1>
+    {% else %}
+        <h1>{{ jeu.titre }} – {{ jeu.plateforme }}</h1>
+        <img src="{{ jeu.jaquette }}" alt="Jaquette de {{ jeu.titre }}" width="200">
+
+        <p>
+            Éditeur :
+            <a href="{{ path('app_admin_editeur_show', {id: jeu.editeur.id}) }}">{{ jeu.editeur.nom }}</a>
+        </p>
+        <p>
+            Studios :
+            {% for studio in jeu.studios %}
+                <a href="{{ path('app_admin_studio_show', {id: studio.id}) }}">{{ studio.nom }}</a>{{ loop.last ? '' : ', ' }}
+            {% else %}
+                Aucun studio
+            {% endfor %}
+        </p>
+        <p>Code EAN : {{ jeu.ean }}</p>
+        <p>Date de sortie : {{ jeu.dateSortie|date('d/m/Y') }}</p>
+        <p>Durée de vie : {{ jeu.dureeVie ? jeu.dureeVie ~ ' h' : 'Non renseignée' }}</p>
+        <p>Résumé : {{ jeu.resume }}</p>
+
+        <h2>Exemplaires ({{ jeu.exemplaires|length }})</h2>
+        <ul>
+            {% for exemplaire in jeu.exemplaires %}
+                <li>
+                    {{ exemplaire.etat.label }} – {{ exemplaire.prix|number_format(2, ',', ' ') }} € – {{ exemplaire.statut.label }}
+                    <a href="{{ path('app_admin_exemplaire_show', {id: exemplaire.id}) }}">Voir l’exemplaire</a>
+                </li>
+            {% else %}
+                <li>Aucun exemplaire</li>
+            {% endfor %}
+        </ul>
+
+        <a class="btn btn-primary" href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a>
+    {% endif %}
+    <a class="btn btn-secondary" href="{{ path('app_admin_jeu_index') }}">Retour à la liste</a>
+{% endblock %}

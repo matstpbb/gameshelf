@@ -26,7 +26,10 @@
                     <td>{{ studio.pays }}</td>
                     <td>{{ studio.dateFondation|date('d/m/Y') }}</td>
                     <td>{{ studio.dateFermeture ? studio.dateFermeture|date('d/m/Y') : '–' }}</td>
-                    <td><a href="{{ path('app_admin_studio_edit', {id: studio.id}) }}">Modifier</a></td>
+                    <td>
+                        <a href="{{ path('app_admin_studio_show', {id: studio.id}) }}">Voir</a>
+                        <a href="{{ path('app_admin_studio_edit', {id: studio.id}) }}">Modifier</a>
+                    </td>
                 </tr>
             {% else %}
                 <tr>

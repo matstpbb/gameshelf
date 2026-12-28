@@ -49,4 +49,14 @@ final class JeuController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    // Doctrine cherche l'élément grâce à l'id de l'adresse. S'il n'existe pas, $jeu vaut null
+    // et le template affiche « introuvable ».
+    #[Route('/{id}', name: 'app_admin_jeu_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(?Jeu $jeu): Response
+    {
+        return $this->render('admin/jeu/show.html.twig', [
+            'jeu' => $jeu,
+        ]);
+    }
 }
