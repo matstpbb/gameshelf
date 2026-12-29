@@ -6,6 +6,8 @@ use App\Entity\Studio;
 use App\Form\StudioType;
 use App\Repository\StudioRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Pagerfanta\Doctrine\ORM\QueryAdapter;
+use Pagerfanta\Pagerfanta;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,10 +17,22 @@ use Symfony\Component\Routing\Attribute\Route;
 final class StudioController extends AbstractController
 {
     #[Route('', name: 'app_admin_studio_index', methods: ['GET'])]
-    public function index(StudioRepository $studioRepository): Response
+    public function index(Request $request, StudioRepository $studioRepository): Response
     {
+        // Une date absente ou mal formée donne false : « ?: null » la transforme en null, donc elle est ignorée.
+        $start = \DateTimeImmutable::createFromFormat('!Y-m-d', $request->query->getString('start')) ?: null;
+        $end = \DateTimeImmutable::createFromFormat('!Y-m-d', $request->query->getString('end')) ?: null;
+
+        $studios = Pagerfanta::createForCurrentPageWithMaxPerPage(
+            new QueryAdapter($studioRepository->findByDateFondation($start, $end)),
+            $request->query->getInt('page', 1),
+            20
+        );
+
         return $this->render('admin/studio/index.html.twig', [
-            'studios' => $studioRepository->findBy([], ['nom' => 'ASC']),
+            'studios' => $studios,
+            'start' => $start,
+            'end' => $end,
         ]);
     }
 

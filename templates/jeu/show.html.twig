@@ -1,8 +1,36 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Fiche du jeu n° {{ id }} – GameShelf{% endblock %}
+{% block title %}{{ jeu ? jeu.titre : 'Jeu introuvable' }} – GameShelf{% endblock %}
 
 {% block body %}
-    <h1>Fiche du jeu n° {{ id }}</h1>
-    <p><a href="{{ path('app_jeu_index') }}">Retour au catalogue</a></p>
+    {% if jeu is null %}
+        <h1>Jeu introuvable</h1>
+    {% else %}
+        <h1>{{ jeu.titre }} – {{ jeu.plateforme }}</h1>
+        <img src="{{ jeu.jaquette }}" alt="Jaquette de {{ jeu.titre }}" width="250">
+
+        <p>Éditeur : {{ jeu.editeur.nom }}</p>
+        <p>
+            Studios :
+            {% for studio in jeu.studios %}
+                {{ studio.nom }}{{ loop.last ? '' : ', ' }}
+            {% else %}
+                Non renseigné
+            {% endfor %}
+        </p>
+        <p>Code EAN : {{ jeu.ean }}</p>
+        <p>Date de sortie : {{ jeu.dateSortie|date('d/m/Y') }}</p>
+        <p>Durée de vie : {{ jeu.dureeVie ? jeu.dureeVie ~ ' h' : 'Non renseignée' }}</p>
+        <p>Résumé : {{ jeu.resume }}</p>
+
+        <h2>Exemplaires en vente</h2>
+        <ul>
+            {% for exemplaire in exemplaires %}
+                <li>{{ exemplaire.etat.label }} – {{ exemplaire.prix|number_format(2, ',', ' ') }} €</li>
+            {% else %}
+                <li>Aucun exemplaire en vente</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <a class="btn btn-secondary" href="{{ path('app_jeu_index') }}">Retour au catalogue</a>
 {% endblock %}

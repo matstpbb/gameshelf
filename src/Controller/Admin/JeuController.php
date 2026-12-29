@@ -6,6 +6,8 @@ use App\Entity\Jeu;
 use App\Form\JeuType;
 use App\Repository\JeuRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Pagerfanta\Doctrine\ORM\QueryAdapter;
+use Pagerfanta\Pagerfanta;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,10 +17,16 @@ use Symfony\Component\Routing\Attribute\Route;
 final class JeuController extends AbstractController
 {
     #[Route('', name: 'app_admin_jeu_index', methods: ['GET'])]
-    public function index(JeuRepository $jeuRepository): Response
+    public function index(Request $request, JeuRepository $jeuRepository): Response
     {
+        $jeux = Pagerfanta::createForCurrentPageWithMaxPerPage(
+            new QueryAdapter($jeuRepository->findAllOrderedByTitre()),
+            $request->query->getInt('page', 1),
+            20
+        );
+
         return $this->render('admin/jeu/index.html.twig', [
-            'jeux' => $jeuRepository->findBy([], ['titre' => 'ASC']),
+            'jeux' => $jeux,
         ]);
     }
 

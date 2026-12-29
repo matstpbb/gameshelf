@@ -6,6 +6,8 @@ use App\Entity\Editeur;
 use App\Form\EditeurType;
 use App\Repository\EditeurRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Pagerfanta\Doctrine\ORM\QueryAdapter;
+use Pagerfanta\Pagerfanta;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,10 +17,16 @@ use Symfony\Component\Routing\Attribute\Route;
 final class EditeurController extends AbstractController
 {
     #[Route('', name: 'app_admin_editeur_index', methods: ['GET'])]
-    public function index(EditeurRepository $editeurRepository): Response
+    public function index(Request $request, EditeurRepository $editeurRepository): Response
     {
+        $editeurs = Pagerfanta::createForCurrentPageWithMaxPerPage(
+            new QueryAdapter($editeurRepository->findAllOrderedByNom()),
+            $request->query->getInt('page', 1),
+            20
+        );
+
         return $this->render('admin/editeur/index.html.twig', [
-            'editeurs' => $editeurRepository->findBy([], ['nom' => 'ASC']),
+            'editeurs' => $editeurs,
         ]);
     }
 

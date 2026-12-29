@@ -9,6 +9,22 @@
         <a class="btn btn-secondary" href="{{ path('app_admin_main') }}">Retour à l’administration</a>
     </p>
 
+    {# GET : les dates choisies apparaissent dans l'adresse. #}
+    <form method="get" action="{{ path('app_admin_studio_index') }}" class="row g-3 align-items-end mb-3">
+        <div class="col-auto">
+            <label class="form-label" for="start">Fondé à partir du</label>
+            <input class="form-control" type="date" id="start" name="start" value="{{ start ? start|date('Y-m-d') }}">
+        </div>
+        <div class="col-auto">
+            <label class="form-label" for="end">Fondé jusqu’au</label>
+            <input class="form-control" type="date" id="end" name="end" value="{{ end ? end|date('Y-m-d') }}">
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-primary">Filtrer</button>
+            <a class="btn btn-secondary" href="{{ path('app_admin_studio_index') }}">Effacer</a>
+        </div>
+    </form>
+
     <table class="table">
         <thead>
             <tr>
@@ -38,4 +54,8 @@
             {% endfor %}
         </tbody>
     </table>
+
+    {% if studios.haveToPaginate %}
+        {{ pagerfanta(studios) }}
+    {% endif %}
 {% endblock %}

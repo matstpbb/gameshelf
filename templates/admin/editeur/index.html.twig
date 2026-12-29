@@ -32,4 +32,8 @@
             {% endfor %}
         </tbody>
     </table>
+
+    {% if editeurs.haveToPaginate %}
+        {{ pagerfanta(editeurs) }}
+    {% endif %}
 {% endblock %}
