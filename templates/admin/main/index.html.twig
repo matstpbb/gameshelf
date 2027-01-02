@@ -4,6 +4,10 @@
 
 {% block body %}
     <h1>Administration</h1>
+    {% if app.user.lastConnectedAt %}
+        {# PHP enregistre l'heure en UTC : on l'affiche à l'heure de Paris. #}
+        <p>Connexion en cours depuis le {{ app.user.lastConnectedAt|date('d/m/Y à H:i', 'Europe/Paris') }}</p>
+    {% endif %}
 
     <div class="row">
         <div class="col-md-6 mb-4">
