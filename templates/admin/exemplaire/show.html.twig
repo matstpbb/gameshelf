@@ -17,7 +17,9 @@
         <p>Date d’arrivée en boutique : {{ exemplaire.dateEntree|date('d/m/Y') }}</p>
         <p>Remarque : {{ exemplaire.remarque ?? 'Aucune' }}</p>
 
-        <a class="btn btn-primary" href="{{ path('app_admin_exemplaire_edit', {id: exemplaire.id}) }}">Modifier</a>
+        {% if is_granted('ROLE_EDITION_JEU') %}
+            <a class="btn btn-primary" href="{{ path('app_admin_exemplaire_edit', {id: exemplaire.id}) }}">Modifier</a>
+        {% endif %}
     {% endif %}
     <a class="btn btn-secondary" href="{{ path('app_admin_exemplaire_index') }}">Retour à la liste</a>
 {% endblock %}

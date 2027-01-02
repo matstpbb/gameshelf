@@ -5,7 +5,9 @@
 {% block body %}
     <h1>Jeux</h1>
     <p>
-        <a class="btn btn-primary" href="{{ path('app_admin_jeu_new') }}">Ajouter un jeu</a>
+        {% if is_granted('ROLE_AJOUT_JEU') %}
+            <a class="btn btn-primary" href="{{ path('app_admin_jeu_new') }}">Ajouter un jeu</a>
+        {% endif %}
         <a class="btn btn-secondary" href="{{ path('app_admin_main') }}">Retour à l’administration</a>
     </p>
 
@@ -26,7 +28,9 @@
                     <td>{{ jeu.editeur.nom }}</td>
                     <td>
                         <a href="{{ path('app_admin_jeu_show', {id: jeu.id}) }}">Voir</a>
-                        <a href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a>
+                        {% if is_granted('ROLE_EDITION_JEU') or is_granted('jeu.is_creator', jeu) %}
+                            <a href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a>
+                        {% endif %}
                     </td>
                 </tr>
             {% else %}

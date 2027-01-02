@@ -68,6 +68,11 @@ class Jeu
     #[ORM\OneToMany(targetEntity: Exemplaire::class, mappedBy: 'jeu')]
     private Collection $exemplaires;
 
+    // Fixé par le contrôleur, jamais par le formulaire.
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $createdBy = null;
+
     public function __construct()
     {
         $this->studios = new ArrayCollection();
@@ -225,6 +230,18 @@ class Jeu
                 $exemplaire->setJeu(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getCreatedBy(): ?User
+    {
+        return $this->createdBy;
+    }
+
+    public function setCreatedBy(?User $createdBy): static
+    {
+        $this->createdBy = $createdBy;
 
         return $this;
     }

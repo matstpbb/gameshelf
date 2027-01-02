@@ -17,7 +17,9 @@
             {% endfor %}
         </ul>
 
-        <a class="btn btn-primary" href="{{ path('app_admin_editeur_edit', {id: editeur.id}) }}">Modifier</a>
+        {% if is_granted('ROLE_EDITION_JEU') %}
+            <a class="btn btn-primary" href="{{ path('app_admin_editeur_edit', {id: editeur.id}) }}">Modifier</a>
+        {% endif %}
     {% endif %}
     <a class="btn btn-secondary" href="{{ path('app_admin_editeur_index') }}">Retour à la liste</a>
 {% endblock %}

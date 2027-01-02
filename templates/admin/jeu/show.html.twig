@@ -25,6 +25,7 @@
         <p>Date de sortie : {{ jeu.dateSortie|date('d/m/Y') }}</p>
         <p>Durée de vie : {{ jeu.dureeVie ? jeu.dureeVie ~ ' h' : 'Non renseignée' }}</p>
         <p>Résumé : {{ jeu.resume }}</p>
+        <p>Ajouté par : {{ jeu.createdBy.prenom }} {{ jeu.createdBy.nom }}</p>
 
         <h2>Exemplaires ({{ jeu.exemplaires|length }})</h2>
         <ul>
@@ -38,7 +39,9 @@
             {% endfor %}
         </ul>
 
-        <a class="btn btn-primary" href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a>
+        {% if is_granted('ROLE_EDITION_JEU') or is_granted('jeu.is_creator', jeu) %}
+            <a class="btn btn-primary" href="{{ path('app_admin_jeu_edit', {id: jeu.id}) }}">Modifier</a>
+        {% endif %}
     {% endif %}
     <a class="btn btn-secondary" href="{{ path('app_admin_jeu_index') }}">Retour à la liste</a>
 {% endblock %}

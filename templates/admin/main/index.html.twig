@@ -11,7 +11,9 @@
                 <div class="card-body">
                     <h2 class="h4">Jeux</h2>
                     <a class="btn btn-primary" href="{{ path('app_admin_jeu_index') }}">Voir la liste</a>
-                    <a class="btn btn-secondary" href="{{ path('app_admin_jeu_new') }}">Ajouter un jeu</a>
+                    {% if is_granted('ROLE_AJOUT_JEU') %}
+                        <a class="btn btn-secondary" href="{{ path('app_admin_jeu_new') }}">Ajouter un jeu</a>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -20,7 +22,9 @@
                 <div class="card-body">
                     <h2 class="h4">Exemplaires</h2>
                     <a class="btn btn-primary" href="{{ path('app_admin_exemplaire_index') }}">Voir la liste</a>
-                    <a class="btn btn-secondary" href="{{ path('app_admin_exemplaire_new') }}">Ajouter un exemplaire</a>
+                    {% if is_granted('ROLE_AJOUT_JEU') %}
+                        <a class="btn btn-secondary" href="{{ path('app_admin_exemplaire_new') }}">Ajouter un exemplaire</a>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -29,7 +33,9 @@
                 <div class="card-body">
                     <h2 class="h4">Studios</h2>
                     <a class="btn btn-primary" href="{{ path('app_admin_studio_index') }}">Voir la liste</a>
-                    <a class="btn btn-secondary" href="{{ path('app_admin_studio_new') }}">Ajouter un studio</a>
+                    {% if is_granted('ROLE_AJOUT_JEU') %}
+                        <a class="btn btn-secondary" href="{{ path('app_admin_studio_new') }}">Ajouter un studio</a>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -38,9 +44,21 @@
                 <div class="card-body">
                     <h2 class="h4">Éditeurs</h2>
                     <a class="btn btn-primary" href="{{ path('app_admin_editeur_index') }}">Voir la liste</a>
-                    <a class="btn btn-secondary" href="{{ path('app_admin_editeur_new') }}">Ajouter un éditeur</a>
+                    {% if is_granted('ROLE_AJOUT_JEU') %}
+                        <a class="btn btn-secondary" href="{{ path('app_admin_editeur_new') }}">Ajouter un éditeur</a>
+                    {% endif %}
                 </div>
             </div>
         </div>
+        {% if is_granted('ROLE_ADMIN') %}
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="h4">Comptes du personnel</h2>
+                        <a class="btn btn-secondary" href="{{ path('app_admin_user_new') }}">Nouvel utilisateur</a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
     </div>
 {% endblock %}

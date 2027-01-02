@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Création d’un compte – Administration{% endblock %}
+
+{% block body %}
+    <h1>Création d’un compte</h1>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary">Créer le compte</button>
+        <a class="btn btn-secondary" href="{{ path('app_admin_main') }}">Annuler</a>
+    {{ form_end(form) }}
+{% endblock %}

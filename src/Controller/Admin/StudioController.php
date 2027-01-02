@@ -46,6 +46,9 @@ final class StudioController extends AbstractController
             throw $this->createNotFoundException('Studio introuvable');
         }
 
+        // Le droit demandé n'est pas le même pour un ajout et pour une modification. Sinon : erreur 403.
+        $this->denyAccessUnlessGranted(null === $studio ? 'ROLE_AJOUT_JEU' : 'ROLE_EDITION_JEU');
+
         // Ajout : on crée un nouvel objet. Modification : on garde celui trouvé par Doctrine.
         $studio ??= new Studio();
 

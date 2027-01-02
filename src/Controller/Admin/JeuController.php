@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\Jeu;
 use App\Form\JeuType;
 use App\Repository\JeuRepository;
+use App\Security\Voter\JeuVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Pagerfanta\Doctrine\ORM\QueryAdapter;
 use Pagerfanta\Pagerfanta;
@@ -40,8 +41,15 @@ final class JeuController extends AbstractController
             throw $this->createNotFoundException('Jeu introuvable');
         }
 
-        // Ajout : on crée un nouvel objet. Modification : on garde celui trouvé par Doctrine.
-        $jeu ??= new Jeu();
+        if (null === $jeu) {
+            // Ajout : on crée un nouveau jeu, et son créateur est l'utilisateur connecté.
+            $this->denyAccessUnlessGranted('ROLE_AJOUT_JEU');
+            $jeu = new Jeu();
+            $jeu->setCreatedBy($this->getUser());
+        } elseif (!$this->isGranted('ROLE_EDITION_JEU')) {
+            // Modification sans ROLE_EDITION_JEU : seul le Voter peut accorder l'accès, au créateur du jeu.
+            $this->denyAccessUnlessGranted(JeuVoter::IS_CREATOR, $jeu);
+        }
 
         $form = $this->createForm(JeuType::class, $jeu);
         $form->handleRequest($request);

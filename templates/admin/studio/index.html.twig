@@ -5,7 +5,9 @@
 {% block body %}
     <h1>Studios</h1>
     <p>
-        <a class="btn btn-primary" href="{{ path('app_admin_studio_new') }}">Ajouter un studio</a>
+        {% if is_granted('ROLE_AJOUT_JEU') %}
+            <a class="btn btn-primary" href="{{ path('app_admin_studio_new') }}">Ajouter un studio</a>
+        {% endif %}
         <a class="btn btn-secondary" href="{{ path('app_admin_main') }}">Retour à l’administration</a>
     </p>
 
@@ -44,7 +46,9 @@
                     <td>{{ studio.dateFermeture ? studio.dateFermeture|date('d/m/Y') : '–' }}</td>
                     <td>
                         <a href="{{ path('app_admin_studio_show', {id: studio.id}) }}">Voir</a>
-                        <a href="{{ path('app_admin_studio_edit', {id: studio.id}) }}">Modifier</a>
+                        {% if is_granted('ROLE_EDITION_JEU') %}
+                            <a href="{{ path('app_admin_studio_edit', {id: studio.id}) }}">Modifier</a>
+                        {% endif %}
                     </td>
                 </tr>
             {% else %}
